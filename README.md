@@ -52,15 +52,15 @@ AI / Automation :
 ### Experience
 
 - All4Land Software Engineer Intern (2025.09 - 2025.12)
-  - Billing system enhancement and infrastructure improvement project
-  - Backend development with Java, Spring Boot, Oracle, and MyBatis
+  - Synced cultural heritage records in PostGIS and used its spatial index to load sites within the map view.
+  - Built a versioned GeoJSON API for external GIS clients and reduced a nationwide response from 719 KB to 72 KB with gzip.
 
 ---
 
 ### Projects
 
-- [E-Commerce Platform](https://github.com/lsh1215/ecommerce-microservices) (2026.02 - 2026.04)  
-  Java/Spring Boot MSA for order, payment, product, and member domains.
+- [E-Commerce Platform](https://github.com/lsh1215/ecommerce-microservices) (2026.02 - 2026.08)  
+  Spring Boot services for orders, payments, and inventory. A transactional outbox publishes order events to Kafka, and the payment service ignores duplicates.
 
 - [AutoNotify with Qualcomm](https://github.com/Qualcomm-Capstone) (2025.03 - 2025.06 / 2025.12 - 2026.02)  
   On-device AI vehicle detection and notification pipeline.
@@ -81,6 +81,9 @@ Status labels for future updates:
 - ⚪ `Closed`         Closed without merge.
 -->
 
+- 🟡 `In Review` [Tesla Fleet Telemetry #594](https://github.com/teslamotors/fleet-telemetry/pull/594)  
+  Added Amazon SQS and SNS dispatchers that acknowledge telemetry after AWS accepts the message.
+
 - ✅ `Merged` [Spring Integration #11247](https://github.com/spring-projects/spring-integration/pull/11247)  
   Fixed `JdbcMetadataStore.putIfAbsent()` looping forever under MySQL `REPEATABLE READ` by re-reading with the locking query only when the non-locking re-read comes back empty, so it observes the same state the insert did.
 
@@ -100,10 +103,10 @@ Status labels for future updates:
   Added Testcontainers-backed OpenSearch startup for integration tests, removing the Docker Compose pre-run step.
 
 - 🟡 `In Review` [Docker CLI #7117](https://github.com/docker/cli/pull/7117)  
-  Added an IP masquerading example for custom bridge networks.
+  Documented how to set bridge driver options with `docker network create --opt`.
 
 - 🟡 `In Review` [Redis Lettuce #3803](https://github.com/redis/lettuce/pull/3803)  
-  Updated Kotlin coroutine APIs, docs, generator output, and regression tests.
+  Updated the Kotlin coroutine API and its generator for Lettuce 8.0 so callers can use coroutines without an experimental opt-in.
 
 - ✅ `Merged` [Redis Lettuce #3809](https://github.com/redis/lettuce/pull/3809)  
   Fixed a skipped JFR event recorder test so it runs in Maven, and replaced an outdated no-JFR event fixture.
