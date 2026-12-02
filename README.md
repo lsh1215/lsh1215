@@ -59,14 +59,11 @@ AI / Automation :
 
 ### Projects
 
+- [FleetSentinel (with Qualcomm)](https://github.com/Qualcomm-Capstone/FleetSentinel) (2026.08 - Present)  
+  Monitors autonomous vehicles in real time using MQTT and Kafka for telemetry, Flink for anomaly detection, and WebRTC for live video.
+
 - [E-Commerce Platform](https://github.com/lsh1215/ecommerce-microservices) (2026.02 - 2026.08)  
   Spring Boot services for orders, payments, and inventory. A transactional outbox publishes order events to Kafka, and the payment service ignores duplicates.
-
-- [AutoNotify with Qualcomm](https://github.com/Qualcomm-Capstone) (2025.03 - 2025.06 / 2025.12 - 2026.02)  
-  On-device AI vehicle detection and notification pipeline.
-
-- [Solomon-AI](https://github.com/2024-SummerBootcamp-Team-L) (2024.06 - 2024.08)  
-  Legal-grounded conversational AI service with RAG and streaming responses.
 
 ---
 
@@ -81,44 +78,48 @@ Status labels for future updates:
 - ⚪ `Closed`         Closed without merge.
 -->
 
-- 🟡 `In Review` [Tesla Fleet Telemetry #594](https://github.com/teslamotors/fleet-telemetry/pull/594)  
-  Added Amazon SQS and SNS dispatchers that acknowledge telemetry after AWS accepts the message.
+#### Merged
 
-- ✅ `Merged` [Spring Integration #11247](https://github.com/spring-projects/spring-integration/pull/11247)  
+- [Spring Integration #11247](https://github.com/spring-projects/spring-integration/pull/11247)  
   Fixed `JdbcMetadataStore.putIfAbsent()` looping forever under MySQL `REPEATABLE READ` by re-reading with the locking query only when the non-locking re-read comes back empty, so it observes the same state the insert did.
 
-- ✅ `Merged` [Spring Session #3870](https://github.com/spring-projects/spring-session/pull/3870)  
+- [Spring Session #3870](https://github.com/spring-projects/spring-session/pull/3870)  
   Fixed `SortedSetRedisSessionExpirationStore` cleanup to touch the session's `expires` shadow key so Redis keyspace expiration events fire and `SessionExpiredEvent`/`SessionDeletedEvent` are published.
 
-- 🟡 `In Review` [Hibernate ORM #13104](https://github.com/hibernate/hibernate-orm/pull/13104)  
-  Fixed `ScrollableResults#setRowNumber(0)` in the collection-fetch implementation to position before the first row instead of throwing, matching the standard implementation.
-
-- 🟡 `In Review` [Redis Lettuce #3843](https://github.com/redis/lettuce/pull/3843)  
-  Fixed Master/Replica `SCAN`/`HSCAN`/`SSCAN`/`ZSCAN` under `ReadFrom` by pinning cursor continuations to the issuing node so full scans stop dropping keys.
-
-- ✅ `Merged` [Spring Data Relational #2324](https://github.com/spring-projects/spring-data-relational/pull/2324)  
+- [Spring Data Relational #2324](https://github.com/spring-projects/spring-data-relational/pull/2324)  
   Fixed Spring Data JDBC mapping so unordered `Collection` child elements can be saved and loaded without a key column.
 
-- ✅ `Merged` [OpenSearch Java #2033](https://github.com/opensearch-project/opensearch-java/pull/2033)  
+- [OpenSearch Java #2033](https://github.com/opensearch-project/opensearch-java/pull/2033)  
   Added Testcontainers-backed OpenSearch startup for integration tests, removing the Docker Compose pre-run step.
 
-- 🟡 `In Review` [Docker CLI #7117](https://github.com/docker/cli/pull/7117)  
-  Documented how to set bridge driver options with `docker network create --opt`.
-
-- 🟡 `In Review` [Redis Lettuce #3803](https://github.com/redis/lettuce/pull/3803)  
-  Updated the Kotlin coroutine API and its generator for Lettuce 8.0 so callers can use coroutines without an experimental opt-in.
-
-- ✅ `Merged` [Redis Lettuce #3809](https://github.com/redis/lettuce/pull/3809)  
+- [Redis Lettuce #3809](https://github.com/redis/lettuce/pull/3809)  
   Fixed a skipped JFR event recorder test so it runs in Maven, and replaced an outdated no-JFR event fixture.
 
-- ✅ `Merged` [Apache Lucene #16300](https://github.com/apache/lucene/pull/16300)  
+- [Apache Lucene #16300](https://github.com/apache/lucene/pull/16300)  
   Analyzed OOM in `TestTermInSetQuery.testDuel` and reduced query-cache/TopDocs heap pressure.
 
-- ✅ `Merged` [OpenSearch Java #2017](https://github.com/opensearch-project/opensearch-java/pull/2017)  
+- [OpenSearch Java #2017](https://github.com/opensearch-project/opensearch-java/pull/2017)  
   Added a Document Lifecycle guide and runnable sample.
 
-- ✅ `Merged` [Spring AI #4220](https://github.com/spring-projects/spring-ai/pull/4220)  
+- [Spring AI #4220](https://github.com/spring-projects/spring-ai/pull/4220)  
   Added `manageDocumentIds` support for AWS OpenSearch Serverless document ID handling.
+
+#### In Review
+
+- [Tesla Fleet Telemetry #594](https://github.com/teslamotors/fleet-telemetry/pull/594)  
+  Added Amazon SQS and SNS dispatchers that acknowledge telemetry after AWS accepts the message.
+
+- [Hibernate ORM #13104](https://github.com/hibernate/hibernate-orm/pull/13104)  
+  Fixed `ScrollableResults#setRowNumber(0)` in the collection-fetch implementation to position before the first row instead of throwing, matching the standard implementation.
+
+- [Redis Lettuce #3843](https://github.com/redis/lettuce/pull/3843)  
+  Fixed Master/Replica `SCAN`/`HSCAN`/`SSCAN`/`ZSCAN` under `ReadFrom` by pinning cursor continuations to the issuing node so full scans stop dropping keys.
+
+- [Docker CLI #7117](https://github.com/docker/cli/pull/7117)  
+  Documented how to set bridge driver options with `docker network create --opt`.
+
+- [Redis Lettuce #3803](https://github.com/redis/lettuce/pull/3803)  
+  Updated the Kotlin coroutine API and its generator for Lettuce 8.0 so callers can use coroutines without an experimental opt-in.
 
 ---
 
