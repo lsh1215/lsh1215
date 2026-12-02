@@ -80,46 +80,22 @@ Status labels for future updates:
 
 #### Merged
 
-- [Spring Integration #11247](https://github.com/spring-projects/spring-integration/pull/11247)  
-  Fixed `JdbcMetadataStore.putIfAbsent()` looping forever under MySQL `REPEATABLE READ` by re-reading with the locking query only when the non-locking re-read comes back empty, so it observes the same state the insert did.
-
-- [Spring Session #3870](https://github.com/spring-projects/spring-session/pull/3870)  
-  Fixed `SortedSetRedisSessionExpirationStore` cleanup to touch the session's `expires` shadow key so Redis keyspace expiration events fire and `SessionExpiredEvent`/`SessionDeletedEvent` are published.
-
-- [Spring Data Relational #2324](https://github.com/spring-projects/spring-data-relational/pull/2324)  
-  Fixed Spring Data JDBC mapping so unordered `Collection` child elements can be saved and loaded without a key column.
-
-- [OpenSearch Java #2033](https://github.com/opensearch-project/opensearch-java/pull/2033)  
-  Added Testcontainers-backed OpenSearch startup for integration tests, removing the Docker Compose pre-run step.
-
-- [Redis Lettuce #3809](https://github.com/redis/lettuce/pull/3809)  
-  Fixed a skipped JFR event recorder test so it runs in Maven, and replaced an outdated no-JFR event fixture.
-
-- [Apache Lucene #16300](https://github.com/apache/lucene/pull/16300)  
-  Analyzed OOM in `TestTermInSetQuery.testDuel` and reduced query-cache/TopDocs heap pressure.
-
-- [OpenSearch Java #2017](https://github.com/opensearch-project/opensearch-java/pull/2017)  
-  Added a Document Lifecycle guide and runnable sample.
-
-- [Spring AI #4220](https://github.com/spring-projects/spring-ai/pull/4220)  
-  Added `manageDocumentIds` support for AWS OpenSearch Serverless document ID handling.
+- ✅ [Spring Integration #11247](https://github.com/spring-projects/spring-integration/pull/11247) : Fixed an infinite loop in MySQL metadata writes.
+- ✅ [Spring Session #3870](https://github.com/spring-projects/spring-session/pull/3870) : Restored Redis session expiration events.
+- ✅ [Spring Data Relational #2324](https://github.com/spring-projects/spring-data-relational/pull/2324) : Mapped unordered JDBC collections without a key column.
+- ✅ [OpenSearch Java #2033](https://github.com/opensearch-project/opensearch-java/pull/2033) : Switched integration tests to Testcontainers.
+- ✅ [Redis Lettuce #3809](https://github.com/redis/lettuce/pull/3809) : Fixed a skipped JFR recorder test.
+- ✅ [Apache Lucene #16300](https://github.com/apache/lucene/pull/16300) : Reduced heap usage in a query test.
+- ✅ [OpenSearch Java #2017](https://github.com/opensearch-project/opensearch-java/pull/2017) : Added a document lifecycle guide and sample.
+- ✅ [Spring AI #4220](https://github.com/spring-projects/spring-ai/pull/4220) : Supported auto-generated document IDs in OpenSearch Serverless.
 
 #### In Review
 
-- [Tesla Fleet Telemetry #594](https://github.com/teslamotors/fleet-telemetry/pull/594)  
-  Added Amazon SQS and SNS dispatchers that acknowledge telemetry after AWS accepts the message.
-
-- [Hibernate ORM #13104](https://github.com/hibernate/hibernate-orm/pull/13104)  
-  Fixed `ScrollableResults#setRowNumber(0)` in the collection-fetch implementation to position before the first row instead of throwing, matching the standard implementation.
-
-- [Redis Lettuce #3843](https://github.com/redis/lettuce/pull/3843)  
-  Fixed Master/Replica `SCAN`/`HSCAN`/`SSCAN`/`ZSCAN` under `ReadFrom` by pinning cursor continuations to the issuing node so full scans stop dropping keys.
-
-- [Docker CLI #7117](https://github.com/docker/cli/pull/7117)  
-  Documented how to set bridge driver options with `docker network create --opt`.
-
-- [Redis Lettuce #3803](https://github.com/redis/lettuce/pull/3803)  
-  Updated the Kotlin coroutine API and its generator for Lettuce 8.0 so callers can use coroutines without an experimental opt-in.
+- 🟡 [Tesla Fleet Telemetry #594](https://github.com/teslamotors/fleet-telemetry/pull/594) : Added telemetry dispatchers for Amazon SQS and SNS.
+- 🟡 [Hibernate ORM #13104](https://github.com/hibernate/hibernate-orm/pull/13104) : Fixed cursor positioning before the first row.
+- 🟡 [Redis Lettuce #3843](https://github.com/redis/lettuce/pull/3843) : Kept Redis scans on the same node across pages.
+- 🟡 [Docker CLI #7117](https://github.com/docker/cli/pull/7117) : Documented bridge options for `docker network create`.
+- 🟡 [Redis Lettuce #3803](https://github.com/redis/lettuce/pull/3803) : Removed the experimental opt-in for Kotlin coroutines.
 
 ---
 
